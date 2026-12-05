@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "sourceRoot": "Sources",
+  "family": "RoboCopUnfinishedBusiness",
+  "sources": [
+    "TrainerFeatures.m",
+    "GameAdapter.m",
+    "UnfinishedBusinessNative.m",
+    "UnfinishedBusinessAdapter.m",
+    "GameBridge.m",
+    "SelectionSettings.m",
+    "GameProfile.m",
+    "MemoryAccess.m",
+    "TrainerMaterial.m",
+    "Overlay.m",
+    "OverlaySettings.m",
+    "OverlayShortcuts.m",
+    "Runtime.m",
+    "OverlayCursor.m"
+  ],
+  "defines": [
+    "MT_GLASS_ALWAYS_ON=1"
+  ],
+  "catalogSources": [
+    "TrainerFeatures.m"
+  ],
+  "sdkSources": [
+    "MHTOverlayHost.m",
+    "MHTGlassIntensity.m"
+  ],
+  "testSuite": "mt",
+  "nativeContractTests": "Tests/RoboCopUnfinishedBusiness/NativeContractTests.m",
+  "standaloneContractTests": [
+    "Tests/RoboCopUnfinishedBusiness/NativeBindingsTests.m",
+    "Tests/RoboCopUnfinishedBusiness/InputContractTests.m"
+  ],
+  "rendererTests": "Tests/RoboCopUnfinishedBusiness/CursorLayerContractTests.m"
+}

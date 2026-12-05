@@ -5780,6 +5780,242 @@
 			"productReference" = "9CB3948BF8BF35F41F0822D4";
 			"productType" = "com.apple.product-type.library.dynamic";
 		};
+		"BB5394C67538287971589BA3" = {
+			"isa" = "PBXShellScriptBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ();
+			"inputPaths" = ("$(SRCROOT)/script/build.py", "$(SRCROOT)/script/managed.py", "$(SRCROOT)/script/xcode_support.py", "$(SRCROOT)/Modules/robocop-unfinished-business/Module.json", "$(SRCROOT)/Modules/robocop-unfinished-business/Build.json", "$(SRCROOT)/Modules/robocop-unfinished-business/Sources/LICENSE", "$(SRCROOT)/script/trainer_distribution.py", "$(SRCROOT)/Tests/HiDPITests.m", "$(SRCROOT)/Tests/BridgeTests.m", "$(SRCROOT)/Tests/RoboCopUnfinishedBusiness/NativeContractTests.m", "$(SRCROOT)/Tests/RoboCopUnfinishedBusiness/CursorLayerContractTests.m", "$(SRCROOT)/Tests/RoboCopUnfinishedBusiness/NativeBindingsTests.m", "$(SRCROOT)/Tests/RoboCopUnfinishedBusiness/InputContractTests.m", "$(TARGET_BUILD_DIR)/Trainer.dylib");
+			"outputPaths" = ("$(TARGET_BUILD_DIR)/Module.json", "$(TARGET_BUILD_DIR)/TrainerConfig.json", "$(TARGET_BUILD_DIR)/LICENSE", "$(TARGET_TEMP_DIR)/verified.stamp");
+			"name" = "Catalog, bridge, native and HiDPI checks";
+			"shellPath" = "/bin/bash";
+			"shellScript" = "set -euo pipefail\nexport PATH=\"/opt/homebrew/bin:$PATH\"\nexport PYTHONDONTWRITEBYTECODE=1\n/usr/bin/python3 -B \"$SRCROOT/script/xcode_support.py\" module robocop-unfinished-business\n";
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"8CCF320F3BF2C5FD7F7878B5" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Modules/robocop-unfinished-business/Sources/TrainerFeatures.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"7AA90F2808521EDDCA5D6C75" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "8CCF320F3BF2C5FD7F7878B5";
+		};
+		"951892A3514405D5B17A4A99" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Modules/robocop-unfinished-business/Sources/GameAdapter.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"497A65214AB2AF6F7AB60188" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "951892A3514405D5B17A4A99";
+		};
+		"AE777B3A38BA4F78CE8631E7" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Modules/robocop-unfinished-business/Sources/UnfinishedBusinessNative.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"B691D75498576542EE128BEE" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "AE777B3A38BA4F78CE8631E7";
+		};
+		"411F01C25BFC7F1A5D7C159B" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Modules/robocop-unfinished-business/Sources/UnfinishedBusinessAdapter.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"A97B7C29C6D14CEDD31C3D9C" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "411F01C25BFC7F1A5D7C159B";
+		};
+		"0350600B993279F5D9A268AD" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Modules/robocop-unfinished-business/Sources/GameBridge.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"3EBC6FD3FC640CEAB69F800F" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "0350600B993279F5D9A268AD";
+		};
+		"DDA3592D5B1540B26D8D784C" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Modules/robocop-unfinished-business/Sources/SelectionSettings.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"0A8C3417CB913F4F28D668CD" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "DDA3592D5B1540B26D8D784C";
+		};
+		"CFDB25DA7E53BF5E8C68ED7F" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Modules/robocop-unfinished-business/Sources/GameProfile.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"6DCFD90FCAB3D4A0AEA41CD2" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "CFDB25DA7E53BF5E8C68ED7F";
+		};
+		"E966A8DE6CDAF923C51666BF" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Modules/robocop-unfinished-business/Sources/MemoryAccess.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"4A4EF27971E8A22375593988" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "E966A8DE6CDAF923C51666BF";
+		};
+		"A359240819C755A70CD40FC4" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Modules/robocop-unfinished-business/Sources/TrainerMaterial.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"0FDBAE04DF7E78B9B26853EF" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A359240819C755A70CD40FC4";
+		};
+		"7EA4FEC569793851E2BB374D" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Modules/robocop-unfinished-business/Sources/Overlay.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"D2D35FDA0201CC90561E180C" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "7EA4FEC569793851E2BB374D";
+		};
+		"51BB88CA725EEA3DEF93A58D" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Modules/robocop-unfinished-business/Sources/OverlaySettings.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"BBFAD359B31D9C09B3218D50" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "51BB88CA725EEA3DEF93A58D";
+		};
+		"ACEC8F40888965CBBC9BC97E" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Modules/robocop-unfinished-business/Sources/OverlayShortcuts.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"9BF2DF2E4C6DA11138CE102B" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "ACEC8F40888965CBBC9BC97E";
+		};
+		"6CF672877C22E5154AE92C28" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Modules/robocop-unfinished-business/Sources/Runtime.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"95BE243EA410C219E6E5C499" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "6CF672877C22E5154AE92C28";
+		};
+		"0F4EAF144326B15D30AF655B" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Modules/robocop-unfinished-business/Sources/OverlayCursor.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"16267B573E7E73C7CD80B1D3" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "0F4EAF144326B15D30AF655B";
+		};
+		"EA874AEDE0779051249854DA" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "22F60203652AD2078DD0A34C";
+		};
+		"BBB67BA2E7BD3CA6509A1EA7" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A0AEEDF4F51BB81D82826C2B";
+		};
+		"955551E4535BE82881B3FF94" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "71A295E05EF3AAF22670B173";
+		};
+		"E51D1D7D370FE83893781C89" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ("7AA90F2808521EDDCA5D6C75", "497A65214AB2AF6F7AB60188", "B691D75498576542EE128BEE", "A97B7C29C6D14CEDD31C3D9C", "3EBC6FD3FC640CEAB69F800F", "0A8C3417CB913F4F28D668CD", "6DCFD90FCAB3D4A0AEA41CD2", "4A4EF27971E8A22375593988", "0FDBAE04DF7E78B9B26853EF", "D2D35FDA0201CC90561E180C", "BBFAD359B31D9C09B3218D50", "9BF2DF2E4C6DA11138CE102B", "95BE243EA410C219E6E5C499", "16267B573E7E73C7CD80B1D3", "EA874AEDE0779051249854DA", "BBB67BA2E7BD3CA6509A1EA7", "955551E4535BE82881B3FF94");
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"85CBE7A44280720183F5A93B" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ();
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"99222031CF1578DED7A90C05" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "compiled.mach-o.dylib";
+			"path" = "Trainer.dylib";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"5392DA526E11459CC235FDE8" = {
+			"isa" = "XCBuildConfiguration";
+			"baseConfigurationReference" = "F4DEF456225CDD06E427CB99";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "Trainer";
+				"EXECUTABLE_PREFIX" = "";
+				"MACH_O_TYPE" = "mh_dylib";
+				"ARCHS" = "arm64";
+				"ONLY_ACTIVE_ARCH" = "NO";
+				"LD_DYLIB_INSTALL_NAME" = "@rpath/Trainer.dylib";
+				"SKIP_INSTALL" = "YES";
+				"CONFIGURATION_BUILD_DIR" = "$(TRAINERDOCK_BUILD_ROOT)/Modules/robocop-unfinished-business.mhtmodule";
+				"HEADER_SEARCH_PATHS" = ("$(SRCROOT)/Modules/robocop-unfinished-business/Sources", "$(SRCROOT)/ModuleSDK", "$(DERIVED_FILE_DIR)");
+				"GCC_PREPROCESSOR_DEFINITIONS" = ("$(inherited)", "MT_GLASS_ALWAYS_ON=1");
+				"OTHER_LDFLAGS" = ("$(inherited)", "-framework", "AppKit", "-framework", "Security", "-framework", "QuartzCore", "-framework", "Carbon", "-framework", "UniformTypeIdentifiers", "-lc++");
+				"ENABLE_HARDENED_RUNTIME" = "NO";
+			};
+			"name" = "Debug";
+		};
+		"F5D5C48E1EC7E0664D51FCD7" = {
+			"isa" = "XCBuildConfiguration";
+			"baseConfigurationReference" = "F4DEF456225CDD06E427CB99";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "Trainer";
+				"EXECUTABLE_PREFIX" = "";
+				"MACH_O_TYPE" = "mh_dylib";
+				"ARCHS" = "arm64";
+				"ONLY_ACTIVE_ARCH" = "NO";
+				"LD_DYLIB_INSTALL_NAME" = "@rpath/Trainer.dylib";
+				"SKIP_INSTALL" = "YES";
+				"CONFIGURATION_BUILD_DIR" = "$(TRAINERDOCK_BUILD_ROOT)/Modules/robocop-unfinished-business.mhtmodule";
+				"HEADER_SEARCH_PATHS" = ("$(SRCROOT)/Modules/robocop-unfinished-business/Sources", "$(SRCROOT)/ModuleSDK", "$(DERIVED_FILE_DIR)");
+				"GCC_PREPROCESSOR_DEFINITIONS" = ("$(inherited)", "MT_GLASS_ALWAYS_ON=1");
+				"OTHER_LDFLAGS" = ("$(inherited)", "-framework", "AppKit", "-framework", "Security", "-framework", "QuartzCore", "-framework", "Carbon", "-framework", "UniformTypeIdentifiers", "-lc++");
+				"ENABLE_HARDENED_RUNTIME" = "NO";
+			};
+			"name" = "Release";
+		};
+		"6FE5BBB50CB57AE89A3C3D59" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("5392DA526E11459CC235FDE8", "F5D5C48E1EC7E0664D51FCD7");
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Debug";
+		};
+		"82570B2BB40A2BA9CAA2080D" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "6FE5BBB50CB57AE89A3C3D59";
+			"buildPhases" = ("E51D1D7D370FE83893781C89", "85CBE7A44280720183F5A93B", "BB5394C67538287971589BA3");
+			"buildRules" = ();
+			"dependencies" = ();
+			"name" = "Trainer-robocop-unfinished-business";
+			"productName" = "Trainer";
+			"productReference" = "99222031CF1578DED7A90C05";
+			"productType" = "com.apple.product-type.library.dynamic";
+		};
 		"7044AD035BCF6802C433E920" = {
 			"isa" = "PBXShellScriptBuildPhase";
 			"buildActionMask" = 2147483647;
@@ -7616,6 +7852,10 @@
 			"isa" = "PBXTargetDependency";
 			"target" = "6B5C6172466F2377029931F4";
 		};
+		"2E252DB904B1D295020D72AF" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "82570B2BB40A2BA9CAA2080D";
+		};
 		"21A4186840C2B0F717A64412" = {
 			"isa" = "PBXTargetDependency";
 			"target" = "676956BF6355DD6A1E7ABB91";
@@ -7648,7 +7888,7 @@
 			"isa" = "PBXShellScriptBuildPhase";
 			"buildActionMask" = 2147483647;
 			"files" = ();
-			"inputPaths" = ("$(SRCROOT)/script/build.py", "$(SRCROOT)/script/managed.py", "$(SRCROOT)/script/xcode_support.py", "$(TRAINERDOCK_BUILD_ROOT)/TrainerDock.app/Contents/MacOS/TrainerDock", "$(TRAINERDOCK_BUILD_ROOT)/TrainerDock.app/Contents/MacOS/TrainerDockEpicBroker", "$(SRCROOT)/Tests/MHTTests.m", "$(SRCROOT)/Tests/GameIdentityTests.m", "$(SRCROOT)/Tests/LauncherLayoutTests.m", "$(SRCROOT)/Tests/UpdaterTests.m", "$(SRCROOT)/Tests/test_xcode_project.py", "$(SRCROOT)/Tests/test_localization.py", "$(TRAINERDOCK_BUILD_ROOT)/TrainerDock.app/Contents/Resources/en.lproj/Localizable.strings", "$(TRAINERDOCK_BUILD_ROOT)/TrainerDock.app/Contents/Resources/de.lproj/Localizable.strings", "$(TRAINERDOCK_BUILD_ROOT)/TrainerDock.app/Contents/Resources/ro.lproj/Localizable.strings", "$(SRCROOT)/Tests/EpicLaunch/MHTEpicLaunchTests.m", "$(SRCROOT)/Core/MHTEpicLaunch.m", "$(SRCROOT)/Core/MHTEpicLaunch.h", "$(SRCROOT)/script/xcode_project.py", "$(TRAINERDOCK_BUILD_ROOT)/Modules/balatro.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/control.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/crimson-desert.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/cyberpunk-2077.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/dead-island-2.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/death-stranding.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/dome-keeper.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/dredge.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/escape-from-duckov.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/frostpunk.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/frostpunk-2.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/house-flipper.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/inzoi.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/lies-of-p.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/no-mans-sky.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/prodeus.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/resident-evil-2.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/resident-evil-3.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/resident-evil-4.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/resident-evil-7.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/resident-evil-village.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/robocop.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/stray.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/terraria.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/the-long-dark.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/turok.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/turok-2.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/vampire-crawlers.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/vampire-survivors.mhtmodule/Module.json");
+			"inputPaths" = ("$(SRCROOT)/script/build.py", "$(SRCROOT)/script/managed.py", "$(SRCROOT)/script/xcode_support.py", "$(TRAINERDOCK_BUILD_ROOT)/TrainerDock.app/Contents/MacOS/TrainerDock", "$(TRAINERDOCK_BUILD_ROOT)/TrainerDock.app/Contents/MacOS/TrainerDockEpicBroker", "$(SRCROOT)/Tests/MHTTests.m", "$(SRCROOT)/Tests/GameIdentityTests.m", "$(SRCROOT)/Tests/LauncherLayoutTests.m", "$(SRCROOT)/Tests/UpdaterTests.m", "$(SRCROOT)/Tests/test_xcode_project.py", "$(SRCROOT)/Tests/test_localization.py", "$(TRAINERDOCK_BUILD_ROOT)/TrainerDock.app/Contents/Resources/en.lproj/Localizable.strings", "$(TRAINERDOCK_BUILD_ROOT)/TrainerDock.app/Contents/Resources/de.lproj/Localizable.strings", "$(TRAINERDOCK_BUILD_ROOT)/TrainerDock.app/Contents/Resources/ro.lproj/Localizable.strings", "$(SRCROOT)/Tests/EpicLaunch/MHTEpicLaunchTests.m", "$(SRCROOT)/Core/MHTEpicLaunch.m", "$(SRCROOT)/Core/MHTEpicLaunch.h", "$(SRCROOT)/script/xcode_project.py", "$(TRAINERDOCK_BUILD_ROOT)/Modules/balatro.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/control.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/crimson-desert.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/cyberpunk-2077.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/dead-island-2.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/death-stranding.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/dome-keeper.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/dredge.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/escape-from-duckov.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/frostpunk.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/frostpunk-2.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/house-flipper.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/inzoi.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/lies-of-p.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/no-mans-sky.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/prodeus.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/resident-evil-2.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/resident-evil-3.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/resident-evil-4.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/resident-evil-7.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/resident-evil-village.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/robocop.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/robocop-unfinished-business.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/stray.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/terraria.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/the-long-dark.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/turok.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/turok-2.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/vampire-crawlers.mhtmodule/Module.json", "$(TRAINERDOCK_BUILD_ROOT)/Modules/vampire-survivors.mhtmodule/Module.json");
 			"outputPaths" = ("$(TARGET_TEMP_DIR)/verified.stamp");
 			"name" = "Verify launcher, module signatures and layout";
 			"shellPath" = "/bin/bash";
@@ -7679,7 +7919,7 @@
 			"isa" = "PBXAggregateTarget";
 			"buildConfigurationList" = "E22F6C63F7B2C5E22B06EE00";
 			"buildPhases" = ("0B57929311D45D24D41D5FCE");
-			"dependencies" = ("01D96416F6F93BF1DC10B9D8", "A28C28D74AE9FBAEC53CE198", "36013B31F45A59B7C8CB0888", "A0FDF4B37C707111CB32E1A5", "CF6BE48E68C0E99F81083648", "A7BDF65D7E105531D1DC649D", "B92277F24CD027F727D4514F", "34342D799653556E620628DA", "422815FC03968B9FFFE4380F", "7449C3F3C34131FD0EB3A421", "6764585C3B349D980F00787F", "C02F4B177F39822F92EA5213", "53D3210889F6768BA75ACCCD", "106D4641E71DA6C778CF4CBF", "6561344919C7BF6BE1F42743", "AC1F7B583FE6A11E281B8BDE", "084E5DAFFA318EDFE65A49E6", "60F380C2074288C6460BFD85", "6DBA4DB370D5F75917CA806D", "995596E49E9F6DA0E42E2708", "336BD94A1A522E8AA5F7397F", "84E408AA69E0E4CB94910C1D", "A9CDD78B45897AE592EEDDB8", "21A4186840C2B0F717A64412", "6BA2211DF3C25CAA7F9A92DF", "7DD50E27EA90517EE995A488", "864915CAAE5596B03686F391", "6C9EB4A8984D09AEA39A42C2", "1D62A35B9498B42A1E93A9B5", "07878358E7EDB489DBD1E15B");
+			"dependencies" = ("01D96416F6F93BF1DC10B9D8", "A28C28D74AE9FBAEC53CE198", "36013B31F45A59B7C8CB0888", "A0FDF4B37C707111CB32E1A5", "CF6BE48E68C0E99F81083648", "A7BDF65D7E105531D1DC649D", "B92277F24CD027F727D4514F", "34342D799653556E620628DA", "422815FC03968B9FFFE4380F", "7449C3F3C34131FD0EB3A421", "6764585C3B349D980F00787F", "C02F4B177F39822F92EA5213", "53D3210889F6768BA75ACCCD", "106D4641E71DA6C778CF4CBF", "6561344919C7BF6BE1F42743", "AC1F7B583FE6A11E281B8BDE", "084E5DAFFA318EDFE65A49E6", "60F380C2074288C6460BFD85", "6DBA4DB370D5F75917CA806D", "995596E49E9F6DA0E42E2708", "336BD94A1A522E8AA5F7397F", "84E408AA69E0E4CB94910C1D", "A9CDD78B45897AE592EEDDB8", "2E252DB904B1D295020D72AF", "21A4186840C2B0F717A64412", "6BA2211DF3C25CAA7F9A92DF", "7DD50E27EA90517EE995A488", "864915CAAE5596B03686F391", "6C9EB4A8984D09AEA39A42C2", "1D62A35B9498B42A1E93A9B5", "07878358E7EDB489DBD1E15B");
 			"name" = "TrainerDock-Verified";
 			"productName" = "TrainerDock-Verified";
 		};
@@ -10588,6 +10828,138 @@
 			"name" = "robocop";
 			"sourceTree" = "<group>";
 		};
+		"511E010BACBEC564E25FD6A0" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.h";
+			"path" = "Modules/robocop-unfinished-business/Sources/GameAdapter.h";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"F288A447408D2AD9AD38C81F" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.h";
+			"path" = "Modules/robocop-unfinished-business/Sources/GameBridge.h";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"D14FD1928C96EF061791983E" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.h";
+			"path" = "Modules/robocop-unfinished-business/Sources/GameProfile.h";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"A355785820557709CF4686A3" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text";
+			"path" = "Modules/robocop-unfinished-business/Sources/LICENSE";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"31164FAA6C1E6013160B08F2" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.h";
+			"path" = "Modules/robocop-unfinished-business/Sources/MemoryAccess.h";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"F71B8BA1E724EEBDE444D567" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.h";
+			"path" = "Modules/robocop-unfinished-business/Sources/Overlay.h";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"7C014EAE90D9670D519F5103" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.h";
+			"path" = "Modules/robocop-unfinished-business/Sources/OverlayCursor.h";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"A5C4136DFA96C539D2758A97" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.h";
+			"path" = "Modules/robocop-unfinished-business/Sources/OverlaySettings.h";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"B0F5F2B026985C600F3180BE" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.h";
+			"path" = "Modules/robocop-unfinished-business/Sources/OverlayShortcuts.h";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"3DE65BF68F774A03CE35631E" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.h";
+			"path" = "Modules/robocop-unfinished-business/Sources/SelectionSettings.h";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"BFC07CE204153D7C7008A7AD" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.h";
+			"path" = "Modules/robocop-unfinished-business/Sources/TrainerFeatures.h";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"3EF3307C0FC0D2487ECE2B65" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.h";
+			"path" = "Modules/robocop-unfinished-business/Sources/TrainerMaterial.h";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"5E286826301610B17275E5FA" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.h";
+			"path" = "Modules/robocop-unfinished-business/Sources/UnfinishedBusinessAdapter.h";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"8E85884BA667932139F865F1" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.h";
+			"path" = "Modules/robocop-unfinished-business/Sources/UnfinishedBusinessBindings.h";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"F2E30079C793DDFED6550101" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.h";
+			"path" = "Modules/robocop-unfinished-business/Sources/UnfinishedBusinessNative.h";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"A32448321BCF95B4A92394D4" = {
+			"isa" = "PBXGroup";
+			"children" = ("511E010BACBEC564E25FD6A0", "951892A3514405D5B17A4A99", "F288A447408D2AD9AD38C81F", "0350600B993279F5D9A268AD", "D14FD1928C96EF061791983E", "CFDB25DA7E53BF5E8C68ED7F", "A355785820557709CF4686A3", "31164FAA6C1E6013160B08F2", "E966A8DE6CDAF923C51666BF", "F71B8BA1E724EEBDE444D567", "7EA4FEC569793851E2BB374D", "7C014EAE90D9670D519F5103", "0F4EAF144326B15D30AF655B", "A5C4136DFA96C539D2758A97", "51BB88CA725EEA3DEF93A58D", "B0F5F2B026985C600F3180BE", "ACEC8F40888965CBBC9BC97E", "6CF672877C22E5154AE92C28", "3DE65BF68F774A03CE35631E", "DDA3592D5B1540B26D8D784C", "BFC07CE204153D7C7008A7AD", "8CCF320F3BF2C5FD7F7878B5", "3EF3307C0FC0D2487ECE2B65", "A359240819C755A70CD40FC4", "5E286826301610B17275E5FA", "411F01C25BFC7F1A5D7C159B", "8E85884BA667932139F865F1", "F2E30079C793DDFED6550101", "AE777B3A38BA4F78CE8631E7");
+			"name" = "Sources";
+			"sourceTree" = "<group>";
+		};
+		"BA13E625199475A41FCA997A" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text";
+			"path" = "Modules/robocop-unfinished-business/AGENTS.md";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"315C3E1B7046546B7380CD7F" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text";
+			"path" = "Modules/robocop-unfinished-business/Build.json";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"964201F66A3CC6BD6237A79C" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text";
+			"path" = "Modules/robocop-unfinished-business/CHAT_START.md";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"C893D37531608CA76D7A4D05" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text";
+			"path" = "Modules/robocop-unfinished-business/Module.json";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"4CCAC7FA279A1EA873CBEC99" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text";
+			"path" = "Modules/robocop-unfinished-business/README.md";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"0B7A76B866F6B69DB8798590" = {
+			"isa" = "PBXGroup";
+			"children" = ("A32448321BCF95B4A92394D4", "BA13E625199475A41FCA997A", "315C3E1B7046546B7380CD7F", "964201F66A3CC6BD6237A79C", "C893D37531608CA76D7A4D05", "4CCAC7FA279A1EA873CBEC99");
+			"name" = "robocop-unfinished-business";
+			"sourceTree" = "<group>";
+		};
 		"F49AE3A0F4DBB95E9E096FC9" = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.cpp.h";
@@ -11556,7 +11928,7 @@
 		};
 		"3797E64238CADC23F937DE2E" = {
 			"isa" = "PBXGroup";
-			"children" = ("F5CD0D66BBAACE9BD02FC0DA", "062F91E27C907B63C78F7073", "F29A61C506744D62FFB58934", "1F9595D298B0BD4FF2FF13AE", "FDFA05E8490CAC3E37AE63AF", "898B94E7AC7DB70258FD2A01", "68C7961B65B1794F4BF28196", "50E4DE60874E10233AA7AFC8", "37FFFF960B2A06F711D82E30", "98439BD32F5C169B43BE76B6", "7E7AA645DAAA8542B79BB4F0", "0AF43817911FFDCB111070D9", "55331D9AEC4FB63D853F7321", "4EC81F2EB8C383AA17DF6AE5", "027A2B1713B83CD8FE2CBA30", "D0394ED0C36569BFD589E21B", "3CDA458AC348390344555D6A", "660D1D64EB32477DA11A088A", "4F86B9E2458B5BE159E75394", "173345CF9A59DE6320E20C81", "3838914CEA3D824168E88C24", "378A4E09183E2A1D8A7D4C55", "5808CBF31DC8F0ED68AE438C", "E44D1C1848AD6A203FDB1CD5", "5D681153DFF38506792EA780", "7B5AAD514B418ABABE7D686E", "610AA1E9AF73168D94F702C1", "3577637F891C0A404F721F5C", "430F7067714B7904EBD099D9", "D77FA87A6E6576CD5A0AE202");
+			"children" = ("F5CD0D66BBAACE9BD02FC0DA", "062F91E27C907B63C78F7073", "F29A61C506744D62FFB58934", "1F9595D298B0BD4FF2FF13AE", "FDFA05E8490CAC3E37AE63AF", "898B94E7AC7DB70258FD2A01", "68C7961B65B1794F4BF28196", "50E4DE60874E10233AA7AFC8", "37FFFF960B2A06F711D82E30", "98439BD32F5C169B43BE76B6", "7E7AA645DAAA8542B79BB4F0", "0AF43817911FFDCB111070D9", "55331D9AEC4FB63D853F7321", "4EC81F2EB8C383AA17DF6AE5", "027A2B1713B83CD8FE2CBA30", "D0394ED0C36569BFD589E21B", "3CDA458AC348390344555D6A", "660D1D64EB32477DA11A088A", "4F86B9E2458B5BE159E75394", "173345CF9A59DE6320E20C81", "3838914CEA3D824168E88C24", "378A4E09183E2A1D8A7D4C55", "5808CBF31DC8F0ED68AE438C", "0B7A76B866F6B69DB8798590", "E44D1C1848AD6A203FDB1CD5", "5D681153DFF38506792EA780", "7B5AAD514B418ABABE7D686E", "610AA1E9AF73168D94F702C1", "3577637F891C0A404F721F5C", "430F7067714B7904EBD099D9", "D77FA87A6E6576CD5A0AE202");
 			"name" = "Modules";
 			"sourceTree" = "<group>";
 		};
@@ -12706,6 +13078,102 @@
 			"name" = "RoboCop";
 			"sourceTree" = "<group>";
 		};
+		"EDDB0D317AB9925CE9F7E84B" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text";
+			"path" = "Tests/RoboCopUnfinishedBusiness/BuildCandidate.py";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"FA57DCADF594D22874849EA2" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text";
+			"path" = "Tests/RoboCopUnfinishedBusiness/BuildContract.py";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"85C22953F16D2F29D7CA2B43" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Tests/RoboCopUnfinishedBusiness/Control.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"EC952CC40DE9BBBEF4C8E903" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Tests/RoboCopUnfinishedBusiness/ControlContractTests.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"6EE9D590F1E3D3311719FB31" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Tests/RoboCopUnfinishedBusiness/CursorLayerContractTests.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"78815B6D7D6448776186AA25" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Tests/RoboCopUnfinishedBusiness/EffectsContractTests.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"8B0C500951F6D5DF688C7949" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Tests/RoboCopUnfinishedBusiness/IngameReadback.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"E594E36842701D079FC808F2" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Tests/RoboCopUnfinishedBusiness/InputContractTests.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"31301389BC3EBB0D6DCE1707" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Tests/RoboCopUnfinishedBusiness/Launch.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"E55247B12F35153F571589FA" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Tests/RoboCopUnfinishedBusiness/LaunchContractTests.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"3E196BAD13FD30854672A8E1" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Tests/RoboCopUnfinishedBusiness/NativeBindingsTests.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"0B69C5984B82A47329FEAB4C" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Tests/RoboCopUnfinishedBusiness/NativeContractTests.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"6568F1C90857F0EA6292D4E3" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Tests/RoboCopUnfinishedBusiness/ProfileCheck.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"4DB05A010896C113D782D998" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.h";
+			"path" = "Tests/RoboCopUnfinishedBusiness/ReadbackPath.h";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"6260D84B5009119AFBCD7717" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.objc";
+			"path" = "Tests/RoboCopUnfinishedBusiness/ReadbackPathTests.m";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"0F6DB5BBEBBF50EE74F549E2" = {
+			"isa" = "PBXGroup";
+			"children" = ("EDDB0D317AB9925CE9F7E84B", "FA57DCADF594D22874849EA2", "85C22953F16D2F29D7CA2B43", "EC952CC40DE9BBBEF4C8E903", "6EE9D590F1E3D3311719FB31", "78815B6D7D6448776186AA25", "8B0C500951F6D5DF688C7949", "E594E36842701D079FC808F2", "31301389BC3EBB0D6DCE1707", "E55247B12F35153F571589FA", "3E196BAD13FD30854672A8E1", "0B69C5984B82A47329FEAB4C", "6568F1C90857F0EA6292D4E3", "4DB05A010896C113D782D998", "6260D84B5009119AFBCD7717");
+			"name" = "RoboCopUnfinishedBusiness";
+			"sourceTree" = "<group>";
+		};
 		"9AE51AC9748FA4D0A04A5AF7" = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.cpp.objcpp";
@@ -13194,7 +13662,7 @@
 		};
 		"6DC4FAD667A85B8567F612FB" = {
 			"isa" = "PBXGroup";
-			"children" = ("95B85911D95C09F76077731D", "C558322C90F7C824EA333596", "9681BA565B80261048F375D6", "578887ED95FE266FE7E3C8CC", "774BF8DD634424BA7BD916BA", "3C9AA7F0D72E39A723213356", "7C8B042B8ED93392153A6649", "9ABCB2D9903EA261D4B7675F", "5AF284A3CC275F9661B07490", "14C31F94DB74384D2909D4F2", "AAA2EB948E4ACFEE43FAC82B", "03650C185D48D9578C8C1873", "D462BEEFAEB93437D38C2C9F", "47F172D0BD1D471CF0388A64", "C8438F0955C23E64B24CBFF4", "414BA22E27DAEE16828FD8D3", "2028435DB50D71B9AC2D9152", "C7937F2CF58FBDC42DD73A82", "7D0D1D652FDFB086D12FFBD3", "E23C8F9FADE485BB2413FC4D", "70352AD347BDDCBB3E9C2D71", "A0B8D4F7790FF0A7CD35B821", "453BCC9F40C25129A11AFE42", "66C06B56AC0DB42568B2CB8C", "9F9A7451392F18218D813F04", "E664071C6F2BCF7EE1084992", "0AB8D325CA82C5A2F0E18B6F", "C3BD1762E47CFABFCD557C0D", "8959DF4A9F4735B4184ED876", "92DBD7E0020F60B671F92774", "FE179AB05960397A0672CCDC", "272738046A71249570292AA4", "DAB207F704FDB6B20BDD3AA5", "92301B6E4315211EDE150A05", "EE99C02AC506535CD0888494", "30F4F96B94531703CD468051", "EE7A8D448A4C0FE99920A155", "46494363C1164468D58AC7DD", "619756B388236A8F9381AE69", "BB828C9BDF6090F1901AA257", "7392DD52806320306589C2A7", "DB9AF736CFC1402AD48660C4", "1D161C603E22B824794BF4D9", "54F9CF01D24044637CF3D68C", "8B873C8801208A32F871EEF6", "C10871D3BA468B9911412563", "3D3477CCF699C841A7E9A36D", "C20FA7C518ADBFC4CFB3FE75");
+			"children" = ("95B85911D95C09F76077731D", "C558322C90F7C824EA333596", "9681BA565B80261048F375D6", "578887ED95FE266FE7E3C8CC", "774BF8DD634424BA7BD916BA", "3C9AA7F0D72E39A723213356", "7C8B042B8ED93392153A6649", "9ABCB2D9903EA261D4B7675F", "5AF284A3CC275F9661B07490", "14C31F94DB74384D2909D4F2", "AAA2EB948E4ACFEE43FAC82B", "03650C185D48D9578C8C1873", "D462BEEFAEB93437D38C2C9F", "47F172D0BD1D471CF0388A64", "C8438F0955C23E64B24CBFF4", "414BA22E27DAEE16828FD8D3", "2028435DB50D71B9AC2D9152", "C7937F2CF58FBDC42DD73A82", "7D0D1D652FDFB086D12FFBD3", "E23C8F9FADE485BB2413FC4D", "70352AD347BDDCBB3E9C2D71", "0F6DB5BBEBBF50EE74F549E2", "A0B8D4F7790FF0A7CD35B821", "453BCC9F40C25129A11AFE42", "66C06B56AC0DB42568B2CB8C", "9F9A7451392F18218D813F04", "E664071C6F2BCF7EE1084992", "0AB8D325CA82C5A2F0E18B6F", "C3BD1762E47CFABFCD557C0D", "8959DF4A9F4735B4184ED876", "92DBD7E0020F60B671F92774", "FE179AB05960397A0672CCDC", "272738046A71249570292AA4", "DAB207F704FDB6B20BDD3AA5", "92301B6E4315211EDE150A05", "EE99C02AC506535CD0888494", "30F4F96B94531703CD468051", "EE7A8D448A4C0FE99920A155", "46494363C1164468D58AC7DD", "619756B388236A8F9381AE69", "BB828C9BDF6090F1901AA257", "7392DD52806320306589C2A7", "DB9AF736CFC1402AD48660C4", "1D161C603E22B824794BF4D9", "54F9CF01D24044637CF3D68C", "8B873C8801208A32F871EEF6", "C10871D3BA468B9911412563", "3D3477CCF699C841A7E9A36D", "C20FA7C518ADBFC4CFB3FE75");
 			"name" = "Tests";
 			"sourceTree" = "<group>";
 		};
@@ -13536,7 +14004,7 @@
 		};
 		"0A3E27B8CA818264D75C8D81" = {
 			"isa" = "PBXGroup";
-			"children" = ("18FF5A37EC6215B0C548A632", "A4EA575B674B3360A1567417", "0C54B35A036A6A5F66500870", "8514A5005905E7AC966AA13D", "ABC009279859D95948608A7B", "DAE68E039F16F762988438F5", "B4C2EC0A318F35C0C0F88CC3", "F36F43EECD8C85A9C338A275", "96E0801C832166B4B9D6BAD1", "FEB3F09AF3FE6BF8717876B5", "FBCB12816DDC187D9622F973", "594C14B0848CBFBFFAFA246B", "9CBC248AE6CBF096D8AAD3DD", "DB4832FC157EC79D03A243EE", "90B2896427AD88F06AEE44DA", "D662E4D0C40E51E0943D2A8C", "8DD27ED101D41C973ED3B0C2", "9CBE546114B1F5950CAD2BF1", "01A159395358FF6CA61C1BDC", "FF06EF98D1125FEFFB9F65F4", "D16E45F13555F4C93C52D080", "A6158DD26712C538D5C34682", "F3C7869E35D9A1879E8D484B", "9CB3948BF8BF35F41F0822D4", "6C29D5AE5836C1CB4E8DE2C8", "A2AF556B254194350707E231", "72ECF1D380F962AA039CB4A1", "454B0AF300D7EB5DCFEB0A57", "D13E33385F8F44CE6DBF726C", "F049A51994C694CFB36F118F", "4E14C6621731AC7373885BE2");
+			"children" = ("18FF5A37EC6215B0C548A632", "A4EA575B674B3360A1567417", "0C54B35A036A6A5F66500870", "8514A5005905E7AC966AA13D", "ABC009279859D95948608A7B", "DAE68E039F16F762988438F5", "B4C2EC0A318F35C0C0F88CC3", "F36F43EECD8C85A9C338A275", "96E0801C832166B4B9D6BAD1", "FEB3F09AF3FE6BF8717876B5", "FBCB12816DDC187D9622F973", "594C14B0848CBFBFFAFA246B", "9CBC248AE6CBF096D8AAD3DD", "DB4832FC157EC79D03A243EE", "90B2896427AD88F06AEE44DA", "D662E4D0C40E51E0943D2A8C", "8DD27ED101D41C973ED3B0C2", "9CBE546114B1F5950CAD2BF1", "01A159395358FF6CA61C1BDC", "FF06EF98D1125FEFFB9F65F4", "D16E45F13555F4C93C52D080", "A6158DD26712C538D5C34682", "F3C7869E35D9A1879E8D484B", "9CB3948BF8BF35F41F0822D4", "99222031CF1578DED7A90C05", "6C29D5AE5836C1CB4E8DE2C8", "A2AF556B254194350707E231", "72ECF1D380F962AA039CB4A1", "454B0AF300D7EB5DCFEB0A57", "D13E33385F8F44CE6DBF726C", "F049A51994C694CFB36F118F", "4E14C6621731AC7373885BE2");
 			"name" = "Products";
 			"sourceTree" = "<group>";
 		};
@@ -13580,7 +14048,7 @@
 			"productRefGroup" = "0A3E27B8CA818264D75C8D81";
 			"projectDirPath" = "";
 			"projectRoot" = "";
-			"targets" = ("280950CF6AC5C31930FDD3EB", "9B492FD0BF085E3B7DBB21E0", "6B7CD1EF17007936405E1B6E", "92849A14EE4AD84BE6FBDA13", "1366DF5032A73C177DC2C81B", "6FD9A6562490373088E0BC39", "57169098A783799C3FAC2923", "84C3752285C773770659C886", "0ED9D04802E14338851CEA76", "33DA2C8F954777C6A25883DD", "240D569859218DE346C7B099", "98B430D95C22583DF85CF6CB", "F568D9165AED75AB55C883D5", "6C78B4BDD8792E733AECF5C2", "730DB787C419314C2E3C8E0F", "C13F7F8275A3CCFB57EEE43D", "EB68ABF763C47B3B66CB5AA9", "C20D68BE33E595178991BCC6", "1F6B84363E2CB0E012842A18", "C8AF616DA5CACC5B35BBD736", "789CA890B287F8D8E55DECD9", "F5F2131170E5FCF56D851C7A", "8404F0B645EEB966D7E6C7F6", "6B5C6172466F2377029931F4", "676956BF6355DD6A1E7ABB91", "002D7C436B072E071D56EBB8", "544C2AD9AD77B34E7C6D7F06", "AE17FDFF55D04DE26EC32CB4", "762A8D915C4EDF302A25639A", "AB37692E9208AD9A947631C4", "E4E236468DD5CC8D45F3FA82", "5826C760A6B14C431B64B1F3", "E8D25D95B7BEC2D17E3D01C9");
+			"targets" = ("280950CF6AC5C31930FDD3EB", "9B492FD0BF085E3B7DBB21E0", "6B7CD1EF17007936405E1B6E", "92849A14EE4AD84BE6FBDA13", "1366DF5032A73C177DC2C81B", "6FD9A6562490373088E0BC39", "57169098A783799C3FAC2923", "84C3752285C773770659C886", "0ED9D04802E14338851CEA76", "33DA2C8F954777C6A25883DD", "240D569859218DE346C7B099", "98B430D95C22583DF85CF6CB", "F568D9165AED75AB55C883D5", "6C78B4BDD8792E733AECF5C2", "730DB787C419314C2E3C8E0F", "C13F7F8275A3CCFB57EEE43D", "EB68ABF763C47B3B66CB5AA9", "C20D68BE33E595178991BCC6", "1F6B84363E2CB0E012842A18", "C8AF616DA5CACC5B35BBD736", "789CA890B287F8D8E55DECD9", "F5F2131170E5FCF56D851C7A", "8404F0B645EEB966D7E6C7F6", "6B5C6172466F2377029931F4", "82570B2BB40A2BA9CAA2080D", "676956BF6355DD6A1E7ABB91", "002D7C436B072E071D56EBB8", "544C2AD9AD77B34E7C6D7F06", "AE17FDFF55D04DE26EC32CB4", "762A8D915C4EDF302A25639A", "AB37692E9208AD9A947631C4", "E4E236468DD5CC8D45F3FA82", "5826C760A6B14C431B64B1F3", "E8D25D95B7BEC2D17E3D01C9");
 		};
 	};
 	"rootObject" = "244210E48437B6556980A702";

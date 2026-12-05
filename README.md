@@ -9,7 +9,7 @@ Ein gemeinsamer macOS-Launcher für die bereitgestellten Trainer. Installierte S
 stehen links, die jeweiligen Trainerfunktionen und der Startknopf rechts. Unter
 „Trainer & Spielpfade“ lässt sich jede Spiele-App einzeln auswählen.
 
-Der aktuelle Projektstand enthält **29 eigenständige Trainer**. Die Liste basiert
+Der aktuelle Projektstand enthält **30 eigenständige Trainer**. Die Liste basiert
 auf den freigegebenen Profilen unter `Modules/`; die Versionsangaben bezeichnen
 das Spiel, nicht die separat versionierten Trainerpakete. Bereits veröffentlichte
 Pakete findest du im Trainerkatalog der App.
@@ -40,6 +40,7 @@ den aktuellen Katalog. Eine kompatible vorhandene App genügt.
 | Resident Evil 7 | Mac App Store | 1.0.4 | |
 | Resident Evil Village | Mac App Store | 1.1.8 | |
 | RoboCop: Rogue City | Steam | 0.0.1 | |
+| RoboCop: Rogue City – Unfinished Business | Steam | Bundle 0.0.7 (Build 27096891) | 17 Funktionen; [Prüfumfang](Modules/robocop-unfinished-business/README.md) |
 | Stray (WIP) | Steam | 1.5 (Build 12863654) | **Unfertig; vier Funktionen deaktiviert** |
 | Terraria | Steam | 1.4.5.8 (Build 24893155) | |
 | The Long Dark | Steam / Epic Games Store | Steam 2.60 (Build 26450964); Epic 2.55 | |

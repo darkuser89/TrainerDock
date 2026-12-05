@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "id": "robocop-unfinished-business",
+  "name": "RoboCop: Rogue City – Unfinished Business",
+  "version": "0.1.0",
+  "profiles": [
+    {
+      "id": "steam-arm64-27096891",
+      "name": "Steam · 0.0.7 (Build 27096891)",
+      "enabled": true,
+      "bundleIdentifier": "com.nacon.robocopunfinishedbusinesssteam",
+      "executable": "RoboCopUnfinishedBusiness",
+      "uuids": [
+        "3F56FBEA-0177-3DA9-B2B8-9EF775C297BC"
+      ],
+      "teamIdentifier": "H3YRMAJQ3D",
+      "version": "0.0.7",
+      "steamAppId": "3527760",
+      "steamBuildId": "27096891",
+      "store": "Steam",
+      "launchEnvironment": {
+        "SteamAppId": "3527760",
+        "SteamGameId": "3527760"
+      },
+      "fileChecks": [
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 0,
+          "length": 8388608,
+          "sha256": "217653f403566591ec885ef11b753e933cbdccd050e16c6ffe9003b8ae531adb"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 8388608,
+          "length": 8388608,
+          "sha256": "a218622dda60fbed7b6edf522b9b622489653a2987a0840b6dab1cfdc4896e4d"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 16777216,
+          "length": 8388608,
+          "sha256": "e1b85d5d0ca30e8a3a19aea0955281389756acffa01fee5e0cc0ae0b3f3a8f70"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 25165824,
+          "length": 8388608,
+          "sha256": "cd2299b0450ba2d558599773f0bcd6445bec726b2a2b7561d6e6791c7688d1b4"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 33554432,
+          "length": 8388608,
+          "sha256": "7e991409a41328c5147048203b0e1ed9efc3d1961f8b5256e5d43d558cb50ed8"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 41943040,
+          "length": 8388608,
+          "sha256": "c51a5e4abdca6164713cd500a97b0d3e69d47cc5e8fb033846be8c838f4d4a4c"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 50331648,
+          "length": 8388608,
+          "sha256": "1add4893a19d52bbbec1df7d6470cebf60df891dc3a01a5f54aa970c2c5cc9d9"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 58720256,
+          "length": 8388608,
+          "sha256": "dbe393d0866bd361674e963894567fefb8b775045244a81e08faa3a3a2c64bee"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 67108864,
+          "length": 8388608,
+          "sha256": "038801da4c5b7ea56bfa977cb967777ebd82019393319252f98e63552d584e55"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 75497472,
+          "length": 8388608,
+          "sha256": "7beff4f80c1d1f0a24509f44e91171d1da9e5de0b54815ebb536961b2dab8596"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 83886080,
+          "length": 8388608,
+          "sha256": "81296ab6965db2dc3468f43875ec1178be07a481852d4e9b8ff99be3c634b544"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 92274688,
+          "length": 8388608,
+          "sha256": "5fc80ade1bb1886ce2ab9c82651e1ea5bf1b84cd642f9c46e569fad7c29a8bfa"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 100663296,
+          "length": 8388608,
+          "sha256": "7a054687b5408258d706e9acb213c13e515d4e87de60f970fa6b0217bba74a2b"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 109051904,
+          "length": 8388608,
+          "sha256": "cdf891b23f10d51a87b1c66c1a87fa4aeaa62691381dc47d0c416ba3ffdc222f"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 117440512,
+          "length": 8388608,
+          "sha256": "36003ed95c2106b05dc837a3e68a56d9b559b097b805f52d322a494ab25e8d0a"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 125829120,
+          "length": 8388608,
+          "sha256": "af38a3b5abd4f5b62ea612a7773a3ecb11f7473268a1af560b881d8c373749d0"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 134217728,
+          "length": 8388608,
+          "sha256": "b61a9940da9b2f3fcdbc144e4b1e2a01bc6e0a239c41bfc459fe70a22154bdeb"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 142606336,
+          "length": 8388608,
+          "sha256": "c6bf25179ccc64e95156b3b6f0c8377399174198ed8b59ff4f37cd0a1de62271"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 150994944,
+          "length": 8388608,
+          "sha256": "248aaff0dd2b46949ebaf0ea4247feb511239fb6f0b550c61b163891b83c9fd9"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 159383552,
+          "length": 8388608,
+          "sha256": "31b9d19f678d08bbcdfe01e6da967e8e1ffab9d52461bcc843059cfe1791603a"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 167772160,
+          "length": 8388608,
+          "sha256": "886c8db7481ae215d312f278f370b1461c048c87fa8b57242518d66c668e54b0"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 176160768,
+          "length": 8388608,
+          "sha256": "f7c261812e50cfd693f2e73454e449540ba82b7911d3e221b281179077c6d59c"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 184549376,
+          "length": 8388608,
+          "sha256": "9a6d0c8f5b71363f90cf7f51bdc2b0cf63fa8e69789a0b3eeded2cc742a98e41"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 192937984,
+          "length": 8388608,
+          "sha256": "80f5ee2a0fd85b52e812821ba22dff0bdaa385b5be7c4bfbe510a3368156f5b4"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 201326592,
+          "length": 8388608,
+          "sha256": "851e3420ef90e8448f46f661c507404b2a64f0252882ca05cf61343904545976"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 209715200,
+          "length": 8388608,
+          "sha256": "cea7ad4870d2f5cd98513c2da6e87d78b620299bfc8e17e51766ff4761b09fa0"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 218103808,
+          "length": 8388608,
+          "sha256": "15dbefedcf5bc227b19867141f24c6cee7fe665a8274f567b30c6e0ab8a258f5"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 226492416,
+          "length": 8388608,
+          "sha256": "6ced7aa0d0a5253262a88fb5c8dca40d34db1a12874299a2bb1014d264986f88"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 234881024,
+          "length": 8388608,
+          "sha256": "682330980e2fbd30db67e8912742aec668eaf7f265e53e93f4d63c36649267a2"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 243269632,
+          "length": 8388608,
+          "sha256": "eeec57d9ce23886d52f330d2df2f534cd97dad3e9a6cd88ae7b9e001cb91dfc6"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 251658240,
+          "length": 8388608,
+          "sha256": "51835e583ef9586a9a9d0446fff36e0bd423f77e7b742f743b56a34de84254f8"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 260046848,
+          "length": 8388608,
+          "sha256": "5d30f30a755dade8f7f73b5ba2e7752222796a97e7a8b9a57988044e183e56b7"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 268435456,
+          "length": 8388608,
+          "sha256": "6d90e984a868c81f237d6303d6920fb899e2bb2f1bdce07856f43f472b86851d"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 276824064,
+          "length": 8388608,
+          "sha256": "ccb33a7faee1468744008b3b487a0e15a7cc4ef276d7052466fd553b42464c81"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 285212672,
+          "length": 8388608,
+          "sha256": "833769bc3596acc023adebd7263f6dc5b45ccb559dfdd7a98d696b8f63994e95"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 293601280,
+          "length": 8388608,
+          "sha256": "b8a55fd2665f91b277e54849df6c0687e4e14249045cc43610d8386beddb84a7"
+        },
+        {
+          "path": "Contents/MacOS/RoboCopUnfinishedBusiness",
+          "fileSize": 310314928,
+          "offset": 301989888,
+          "length": 8325040,
+          "sha256": "d9b3b4b16b4944dd86f2b9c8af0303efdd92eee83613f64831459f98154b2c5b"
+        },
+        {
+          "path": "Contents/Info.plist",
+          "fileSize": 1766,
+          "offset": 0,
+          "length": 1766,
+          "sha256": "988a5e76207d76821f6bc41c1035765e15963a82c844cdaf799e5862c27efcd0"
+        },
+        {
+          "path": "Contents/MacOS/libsteam_api.dylib",
+          "fileSize": 198768,
+          "offset": 0,
+          "length": 198768,
+          "sha256": "a984a10b3cee219a8f6ca0383ccf25b80d6ab2d075a44e5dd7334bb376458982"
+        },
+        {
+          "path": "Contents/UE/Engine/Binaries/ThirdParty/Intel/TBB/Mac/libtbb.dylib",
+          "fileSize": 251760,
+          "offset": 0,
+          "length": 251760,
+          "sha256": "55c0bb68ac376da10393143228bff8162c1d0bea2fb03e06168330c78fc799e4"
+        },
+        {
+          "path": "Contents/UE/Engine/Binaries/ThirdParty/Intel/TBB/Mac/libtbbmalloc.dylib",
+          "fileSize": 139072,
+          "offset": 0,
+          "length": 139072,
+          "sha256": "b81076c6ea2e04b2f4f3a61d6dd18799502e2bf0f6ec5bb88566a93caf203dcf"
+        },
+        {
+          "path": "Contents/UE/Engine/Binaries/ThirdParty/Apple/MetalShaderConverter/Mac/libmetalirconverter.dylib",
+          "fileSize": 42282192,
+          "offset": 0,
+          "length": 8388608,
+          "sha256": "803712cbdf80e38de2f9b3cc4ab8448afdfa84ea673990d24c03e54ae11700d5"
+        },
+        {
+          "path": "Contents/UE/Engine/Binaries/ThirdParty/Apple/MetalShaderConverter/Mac/libmetalirconverter.dylib",
+          "fileSize": 42282192,
+          "offset": 8388608,
+          "length": 8388608,
+          "sha256": "2fe610a3aa87bdae90ef7168b2f2fdc2cb2d67d2aabf00ed5acb3dac2bdfdf9d"
+        },
+        {
+          "path": "Contents/UE/Engine/Binaries/ThirdParty/Apple/MetalShaderConverter/Mac/libmetalirconverter.dylib",
+          "fileSize": 42282192,
+          "offset": 16777216,
+          "length": 8388608,
+          "sha256": "d309e13c384ea13b3c72d57ad87e3a393162f7ab87b54ea1ac6d4baf3d6cf867"
+        },
+        {
+          "path": "Contents/UE/Engine/Binaries/ThirdParty/Apple/MetalShaderConverter/Mac/libmetalirconverter.dylib",
+          "fileSize": 42282192,
+          "offset": 25165824,
+          "length": 8388608,
+          "sha256": "423f6ece631550f76ef7531c3ac46530580e8474d4a0dd782d1b3375f4e52da1"
+        },
+        {
+          "path": "Contents/UE/Engine/Binaries/ThirdParty/Apple/MetalShaderConverter/Mac/libmetalirconverter.dylib",
+          "fileSize": 42282192,
+          "offset": 33554432,
+          "length": 8388608,
+          "sha256": "297c390f524e6fa4309c4595e90a9c2bcc4c3c81dda069e932cd18f0e534f5d7"
+        },
+        {
+          "path": "Contents/UE/Engine/Binaries/ThirdParty/Apple/MetalShaderConverter/Mac/libmetalirconverter.dylib",
+          "fileSize": 42282192,
+          "offset": 41943040,
+          "length": 339152,
+          "sha256": "8676f7b5b27f203bf6243793bd44eea915f340a50966060c6ae46cf77a1568a7"
+        },
+        {
+          "path": "Contents/UE/Engine/Binaries/ThirdParty/OpenColorIO/Mac/libOpenColorIO.2.3.dylib",
+          "fileSize": 6203696,
+          "offset": 0,
+          "length": 6203696,
+          "sha256": "f6f3689ac022581c98bb7232adea675c306168e0dcf2bd6e4faec37437498b69"
+        },
+        {
+          "path": "Contents/UE/Engine/Binaries/ThirdParty/Ogg/Mac/libogg.dylib",
+          "fileSize": 78160,
+          "offset": 0,
+          "length": 78160,
+          "sha256": "edd7f2772f90c1ecc8ad2fde09a0d6c4e8b8bf47d7d2c2a78dd7b1c8aa8e36d0"
+        },
+        {
+          "path": "Contents/UE/Engine/Binaries/ThirdParty/Vorbis/Mac/libvorbis.dylib",
+          "fileSize": 3290336,
+          "offset": 0,
+          "length": 3290336,
+          "sha256": "a3990cf5a7a72f24813471aa41d4078bb72920a2bd7809ffcde809fc7f321524"
+        }
+      ],
+      "integrityFiles": [
+        "Contents/MacOS/RoboCopUnfinishedBusiness",
+        "Contents/Info.plist",
+        "Contents/MacOS/libsteam_api.dylib",
+        "Contents/UE/Engine/Binaries/ThirdParty/Intel/TBB/Mac/libtbb.dylib",
+        "Contents/UE/Engine/Binaries/ThirdParty/Intel/TBB/Mac/libtbbmalloc.dylib",
+        "Contents/UE/Engine/Binaries/ThirdParty/Apple/MetalShaderConverter/Mac/libmetalirconverter.dylib",
+        "Contents/UE/Engine/Binaries/ThirdParty/OpenColorIO/Mac/libOpenColorIO.2.3.dylib",
+        "Contents/UE/Engine/Binaries/ThirdParty/Ogg/Mac/libogg.dylib",
+        "Contents/UE/Engine/Binaries/ThirdParty/Vorbis/Mac/libvorbis.dylib"
+      ],
+      "signatureScope": "sha256-original",
+      "integrityApproval": "user-confirmed-steam-original"
+    }
+  ],
+  "groups": [
+    {
+      "id": "player",
+      "title": "Spieler",
+      "symbol": "person",
+      "features": [
+        0,
+        1,
+        9,
+        13,
+        14
+      ]
+    },
+    {
+      "id": "weapons",
+      "title": "Waffen & Kampf",
+      "symbol": "scope",
+      "features": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "progress",
+      "title": "Fortschritt",
+      "symbol": "chart.bar",
+      "features": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "world",
+      "title": "Spieltempo",
+      "symbol": "timer",
+      "features": [
+        15,
+        16
+      ]
+    }
+  ]
+}

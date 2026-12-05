@@ -190,12 +190,13 @@ def trainer(module_dir, modules_dir, stage, common, native_objects=None, archite
     renderer_test=config.get("rendererTests")
     if renderer_test:
         path=(ROOT/renderer_test).resolve()
-        if ROOT/"Tests" not in path.parents or not support:raise ValueError("Rendererprüfung benötigt eigene Testhilfen unter Tests.")
-        fixture=stage/"RendererFixture.dylib";link_arch(support,fixture,True)
+        if ROOT/"Tests" not in path.parents:raise ValueError("Rendererprüfung muss unter Tests liegen.")
+        environment={k:v for k,v in os.environ.items() if not k.startswith("MHT_") and k!="DYLD_INSERT_LIBRARIES"}
+        if support:
+            fixture=stage/"RendererFixture.dylib";link_arch(support,fixture,True)
+            environment["DYLD_INSERT_LIBRARIES"]=str(runtime)+":"+str(fixture)
         obj=stage/"RendererTests.o";compile_arch(path,obj,[source,ROOT/"ModuleSDK"])
         executable=stage/"RendererTests";link_arch([obj],executable)
-        environment={k:v for k,v in os.environ.items() if not k.startswith("MHT_")}
-        environment["DYLD_INSERT_LIBRARIES"]=str(runtime)+":"+str(fixture)
         run_renderer_check(executable,environment)
     if native_objects is None:run(["codesign","--verify","--strict",runtime])
     return dest

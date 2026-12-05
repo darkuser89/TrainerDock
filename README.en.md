@@ -9,7 +9,7 @@ A native macOS launcher with independent game trainers. Installed games appear
 on the left; trainer controls and the launch button appear on the right.
 Choose each game’s application in **Trainers & Game Paths**.
 
-The current source tree contains **29 independent trainers**. The table lists
+The current source tree contains **30 independent trainers**. The table lists
 released profiles under `Modules/`; these are **game versions**, separate from
 trainer package versions. Published packages are available through the app’s
 trainer catalog. New trainers appear without updating the app: use **Check for
@@ -39,6 +39,7 @@ Trainer Updates** in a compatible installed version of TrainerDock.
 | Resident Evil 7 | Mac App Store | 1.0.4 | |
 | Resident Evil Village | Mac App Store | 1.1.8 | |
 | RoboCop: Rogue City | Steam | 0.0.1 | |
+| RoboCop: Rogue City – Unfinished Business | Steam | Bundle 0.0.7 (Build 27096891) | 17 features; [validation scope, German](Modules/robocop-unfinished-business/README.md) |
 | Stray (WIP) | Steam | 1.5 (Build 12863654) | **Unfinished; four features disabled** |
 | Terraria | Steam | 1.4.5.8 (Build 24893155) | |
 | The Long Dark | Steam / Epic Games Store | Steam 2.60 (Build 26450964); Epic 2.55 | |

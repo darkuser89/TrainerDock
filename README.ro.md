@@ -9,7 +9,7 @@ Un lansator nativ pentru macOS, cu trainere independente pentru jocuri. Jocurile
 instalate apar în stânga, iar funcțiile trainerului și butonul de pornire în dreapta.
 Poți alege aplicația fiecărui joc în **Trainere și căi de instalare**.
 
-Proiectul conține în prezent **29 de trainere independente**. Tabelul prezintă
+Proiectul conține în prezent **30 de trainere independente**. Tabelul prezintă
 profilurile disponibile din `Modules/`; versiunile se referă la **joc**, nu la
 pachetele trainerelor, care au versiuni separate. Pachetele publicate sunt disponibile
 în catalogul din aplicație. Trainerele noi apar fără actualizarea aplicației:
@@ -39,6 +39,7 @@ folosește **Caută actualizări pentru trainere** într-o versiune compatibilă
 | Resident Evil 7 | Mac App Store | 1.0.4 | |
 | Resident Evil Village | Mac App Store | 1.1.8 | |
 | RoboCop: Rogue City | Steam | 0.0.1 | |
+| RoboCop: Rogue City – Unfinished Business | Steam | Bundle 0.0.7 (Build 27096891) | 17 funcții; [limitele verificării, germană](Modules/robocop-unfinished-business/README.md) |
 | Stray (WIP) | Steam | 1.5 (Build 12863654) | **Neterminat; patru funcții dezactivate** |
 | Terraria | Steam | 1.4.5.8 (Build 24893155) | |
 | The Long Dark | Steam / Epic Games Store | Steam 2.60 (Build 26450964); Epic 2.55 | |

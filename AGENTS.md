@@ -489,3 +489,15 @@ Steam-Build **26776744**, Version **1.0.35 (476)**, arm64-UUID
 Auch dieses Profil bindet vier Originaldateien mit 30 lückenlosen SHA-256-Abschnitten.
 `CrimsonBuild476.h` enthält eigene native Bindungen; unbekannte Adressen dürfen
 nicht auf Build 450 oder 466 zurückfallen. Die bisherigen Profile bleiben erhalten.
+
+## RoboCop: Rogue City – Unfinished Business: eng begrenzte Originalfreigabe
+
+Nach fehlerfreier Steam-Dateiprüfung hat der Nutzer ausschließlich Steam-Build
+**27096891**, Bundle-Version **0.0.7 (7)**, arm64-UUID
+`3F56FBEA-0177-3DA9-B2B8-9EF775C297BC` ausdrücklich für `sha256-original` freigegeben.
+Die neun in `Modules/robocop-unfinished-business/Module.json` erfassten Originaldateien
+müssen vollständig ihren 50 lückenlosen SHA-256-Abschnitten entsprechen. Erfasst sind
+Hauptprogramm, Info.plist und die sieben tatsächlich referenzierten nativen Bibliotheken.
+Keine stillen Hashupdates, Signaturänderungen oder Freigaben weiterer Builds.
+Diese Freigabe betrifft ausschließlich Unfinished Business; das bisherige Rogue-City-
+Modul und dessen Originalprofil bleiben unverändert. Sie erteilt keine Spielstartfreigabe.

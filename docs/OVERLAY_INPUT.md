@@ -56,6 +56,12 @@ melden.
 - In Punkten layouten, Hotspot und View-Flipping berücksichtigen. AppKit verwaltet
   die Backing-Auflösung. Cursorbewegungen ohne implizite Layeranimationen darstellen
   und unveränderte Frames nicht fortlaufend neu setzen.
+- Bei einem Cursor als Geschwister-View auch die Layer-Zeichenreihenfolge prüfen:
+  Eine explizite `zPosition` des Overlays kann den per `NSWindowAbove` angefügten
+  Pfeil verdecken. Den Cursor relativ zur tatsächlichen Overlayebene anordnen.
+  RoboCop: Unfinished Business sichert dies mit echtem Metal-Compositing bei
+  1×/2× und einer verdeckten Negativkontrolle ab; `renderInContext:` allein
+  bildete diese Reihenfolge im Test nicht ab.
 
 ## Vorbereitung und gebündelter Test
 
