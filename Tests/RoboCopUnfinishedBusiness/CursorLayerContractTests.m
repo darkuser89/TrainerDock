@@ -124,17 +124,42 @@ static void checkRendererBaseline(NSUInteger width,NSUInteger height){
     require(stats.opaque>area*9/10 && stats.red>area*6/10 && stats.blue>area/5,
         "independent CALayer control contains the expected opaque red canvas and blue patch");
 }
+static CGFloat largestDepth(CALayer *layer){
+    CGFloat depth=fabs(layer.zPosition);
+    for(CALayer *child in layer.sublayers)depth=fmax(depth,largestDepth(child));
+    return depth;
+}
+static CALayer *renderableSnapshot(CALayer *source,CGFloat depthScale){
+    // Hidden AppKit backing layers need not be renderable by CARenderer on every
+    // macOS version. Copy their public state, never their private class/delegate.
+    // The fixture is planar. A common positive depth scale preserves its actual
+    // sibling ordering while keeping the offscreen camera's depth range bounded.
+    CALayer *copy=[CALayer layer];copy.bounds=source.bounds;copy.position=source.position;
+    copy.anchorPoint=source.anchorPoint;copy.zPosition=source.zPosition*depthScale;
+    copy.transform=source.transform;copy.sublayerTransform=source.sublayerTransform;
+    copy.hidden=source.hidden;copy.opacity=source.opacity;copy.masksToBounds=source.masksToBounds;
+    copy.geometryFlipped=source.geometryFlipped;copy.backgroundColor=source.backgroundColor;
+    copy.contents=source.contents;copy.contentsScale=source.contentsScale;
+    copy.contentsRect=source.contentsRect;copy.contentsGravity=source.contentsGravity;
+    for(CALayer *child in source.sublayers)[copy addSublayer:renderableSnapshot(child,depthScale)];
+    return copy;
+}
 static NSUInteger compositeInk(UBCursorLayerHost *host,NSInteger scale){
     NSView *parent=host.panel.contentView;[parent layoutSubtreeIfNeeded];NSSize size=parent.bounds.size;
+    // An ordered-out NSView may discard its backing contents after hide/show.
+    // Materialize the product's actual drawRect on a fresh clear surface instead
+    // of relying on the hidden window's display scheduling to refill that cache.
+    UBCursorView *cursor=cursorFor(host);
+    if(!cursor.hidden)cursor.layer.contents=(__bridge id)paintArrow(cursor,scale).CGImage;
     // An ordered-out fixture has no AppKit render-server attachment. Materialize
     // its actual backing siblings in native subview order without a visible window.
     for(NSView *view in parent.subviews)if(view.layer.superlayer!=parent.layer)[parent.layer addSublayer:view.layer];
     NSUInteger width=(NSUInteger)size.width*(NSUInteger)scale,height=(NSUInteger)size.height*(NSUInteger)scale;
     CALayer *target=[CALayer layer];target.frame=CGRectMake(0,0,width,height);
-    [parent.layer removeFromSuperlayer];parent.layer.anchorPoint=CGPointZero;parent.layer.position=CGPointZero;
-    parent.layer.affineTransform=CGAffineTransformMakeScale(scale,scale);[target addSublayer:parent.layer];
+    CALayer *content=renderableSnapshot(parent.layer,0.25/fmax(1,largestDepth(parent.layer)));
+    content.anchorPoint=CGPointZero;content.position=CGPointZero;
+    content.affineTransform=CGAffineTransformMakeScale(scale,scale);[target addSublayer:content];
     UBPixelStats stats=renderLayerTree(target,width,height);
-    [parent.layer removeFromSuperlayer];
     if(stats.opaque<=width*height*9/10){
         for(NSView *view in @[parent,host.overlay,cursorFor(host)]){
             CALayer *layer=view.layer;
