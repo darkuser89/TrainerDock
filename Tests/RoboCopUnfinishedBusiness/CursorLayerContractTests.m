@@ -43,7 +43,19 @@
 - (BOOL)mouseInteractionEnabled{return self.fixtureInteraction;}
 - (void)setMouseInteractionEnabled:(BOOL)enabled{self.fixtureInteraction=enabled;}
 @end
-static void require(BOOL condition,const char *message){if(!condition){fprintf(stderr,"FAIL: %s\n",message);exit(1);}}
+typedef struct {NSUInteger width,height,ink,opaque,nonzero,red,blue;} UBPixelStats;
+static UBPixelStats lastPixels;
+static void printPixels(const char *label,UBPixelStats stats){
+    fprintf(stderr,"%s %lux%lu: nonzero=%lu opaque=%lu ink=%lu red=%lu blue=%lu\n",label,
+        (unsigned long)stats.width,(unsigned long)stats.height,(unsigned long)stats.nonzero,(unsigned long)stats.opaque,
+        (unsigned long)stats.ink,(unsigned long)stats.red,(unsigned long)stats.blue);
+}
+static void require(BOOL condition,const char *message){if(!condition){printPixels("Last GPU readback",lastPixels);fprintf(stderr,"FAIL: %s\n",message);exit(1);}}
+static void unavailable(const char *message){
+    const char *allowed=getenv("TRAINERDOCK_ALLOW_MISSING_TEST_GPU");
+    if(allowed && !strcmp(allowed,"1")){fprintf(stderr,"NOT RUN: %s; no cursor pixel result claimed.\n",message);exit(77);}
+    require(NO,message);
+}
 static UBCursorView *cursorFor(UBCursorLayerHost *host){
     UBCursorView *cursor=nil;NSUInteger count=0;
     for(NSView *view in host.panel.contentView.subviews)if([view isKindOfClass:UBCursorView.class]){cursor=(UBCursorView *)view;count++;}
@@ -60,23 +72,14 @@ static NSBitmapImageRep *paintArrow(UBCursorView *view,NSInteger scale){
     [view drawRect:NSMakeRect(0,0,size.width,size.height)];[NSGraphicsContext restoreGraphicsState];
     return rep;
 }
-static NSUInteger compositeInk(UBCursorLayerHost *host,NSInteger scale){
-    NSView *parent=host.panel.contentView;NSSize size=parent.bounds.size;
-    // An ordered-out fixture has no AppKit render-server attachment. Materialize
-    // its actual backing siblings in native subview order without a visible window.
-    for(NSView *view in parent.subviews)if(view.layer.superlayer!=parent.layer)[parent.layer addSublayer:view.layer];
-    NSUInteger width=(NSUInteger)size.width*(NSUInteger)scale,height=(NSUInteger)size.height*(NSUInteger)scale;
+static UBPixelStats renderLayerTree(CALayer *target,NSUInteger width,NSUInteger height){
     // Only this test loads the system Metal framework. The trainer product gains
     // neither a Metal link dependency nor a fallback software rendering result.
     static void *metal;static dispatch_once_t once;
     dispatch_once(&once,^{metal=dlopen("/System/Library/Frameworks/Metal.framework/Metal",RTLD_LAZY|RTLD_LOCAL);});
     id<MTLDevice> (*createDevice)(void)=metal ? dlsym(metal,"MTLCreateSystemDefaultDevice") : NULL;
     id<MTLDevice> device=createDevice ? createDevice() : nil;
-    if(!device){
-        const char *allowed=getenv("TRAINERDOCK_ALLOW_MISSING_TEST_GPU");
-        if(allowed && !strcmp(allowed,"1")){fputs("NOT RUN: actual cursor-layer compositor needs a Metal GPU; no pixel result claimed.\n",stderr);exit(77);}
-        require(NO,"a real Metal compositor is available; software layer caches cannot verify z ordering");
-    }
+    if(!device)unavailable("actual cursor-layer compositor needs a Metal GPU");
     id<MTLCommandQueue> queue=[device newCommandQueue];require(queue!=nil,"create the isolated compositor queue");
     Class textureType=NSClassFromString(@"MTLTextureDescriptor");require(textureType!=Nil,"resolve the system Metal texture descriptor");
     MTLTextureDescriptor *descriptor=[textureType texture2DDescriptorWithPixelFormat:MTLPixelFormatBGRA8Unorm width:width height:height mipmapped:NO];
@@ -84,9 +87,6 @@ static NSUInteger compositeInk(UBCursorLayerHost *host,NSInteger scale){
     id<MTLTexture> texture=[device newTextureWithDescriptor:descriptor];require(texture!=nil,"allocate a fresh offscreen compositor texture");
     NSUInteger stride=(width*4+255)&~(NSUInteger)255,length=stride*height;
     id<MTLBuffer> pixels=[device newBufferWithLength:length options:MTLResourceStorageModeShared];require(pixels!=nil,"allocate an explicit synchronized GPU readback buffer");memset(pixels.contents,0,length);
-    CALayer *target=[CALayer layer];target.frame=CGRectMake(0,0,width,height);
-    [parent.layer removeFromSuperlayer];parent.layer.anchorPoint=CGPointZero;parent.layer.position=CGPointZero;
-    parent.layer.affineTransform=CGAffineTransformMakeScale(scale,scale);[target addSublayer:parent.layer];
     CARenderer *renderer=[CARenderer rendererWithMTLTexture:texture options:@{kCARendererMetalCommandQueue:queue}];
     renderer.layer=target;renderer.bounds=target.bounds;[CATransaction flush];
     for(int frame=0;frame<3;frame++){
@@ -99,16 +99,53 @@ static NSUInteger compositeInk(UBCursorLayerHost *host,NSInteger scale){
         [blit endEncoding];[fence commit];[fence waitUntilCompleted];
         require(fence.status==MTLCommandBufferStatusCompleted,"the real compositor finished its frame");
     }
-    const uint8_t *bytes=pixels.contents;NSUInteger ink=0,opaque=0;
+    const uint8_t *bytes=pixels.contents;UBPixelStats stats={.width=width,.height=height};
     for(NSUInteger y=0;y<height;y++)for(NSUInteger x=0;x<width;x++){
-        const uint8_t *pixel=bytes+y*stride+x*4;if(pixel[3]>230){
-            opaque++;int red=pixel[2],green=pixel[1],blue=pixel[0];
-            if(abs(red-green)<25 && abs(green-blue)<25)ink++;
+        const uint8_t *pixel=bytes+y*stride+x*4;int red=pixel[2],green=pixel[1],blue=pixel[0];
+        if(red || green || blue || pixel[3])stats.nonzero++;
+        if(pixel[3]>230){
+            stats.opaque++;
+            if(abs(red-green)<25 && abs(green-blue)<25)stats.ink++;
+            if(red>200 && green<100 && blue<100)stats.red++;
+            if(blue>200 && red<100 && green<100)stats.blue++;
         }
     }
-    [parent.layer removeFromSuperlayer];renderer.layer=nil;
-    require(opaque>width*height*9/10,"the opaque trainer layer really covers the composite canvas");
-    return ink;
+    renderer.layer=nil;lastPixels=stats;return stats;
+}
+static void checkRendererBaseline(NSUInteger width,NSUInteger height){
+    // Independent capability control: no NSView backing layers, cursor code,
+    // subject geometry or trainer z positions take part in this known image.
+    CALayer *canvas=[CALayer layer];canvas.frame=CGRectMake(0,0,width,height);canvas.backgroundColor=NSColor.redColor.CGColor;
+    CALayer *patch=[CALayer layer];patch.frame=CGRectMake(width/4.0,height/4.0,width/2.0,height/2.0);
+    patch.backgroundColor=NSColor.blueColor.CGColor;[canvas addSublayer:patch];
+    UBPixelStats stats=renderLayerTree(canvas,width,height);printPixels("Independent CALayer control",stats);
+    if(!stats.nonzero)unavailable("CARenderer returned an entirely empty independent opaque CALayer control");
+    NSUInteger area=width*height;
+    require(stats.opaque>area*9/10 && stats.red>area*6/10 && stats.blue>area/5,
+        "independent CALayer control contains the expected opaque red canvas and blue patch");
+}
+static NSUInteger compositeInk(UBCursorLayerHost *host,NSInteger scale){
+    NSView *parent=host.panel.contentView;[parent layoutSubtreeIfNeeded];NSSize size=parent.bounds.size;
+    // An ordered-out fixture has no AppKit render-server attachment. Materialize
+    // its actual backing siblings in native subview order without a visible window.
+    for(NSView *view in parent.subviews)if(view.layer.superlayer!=parent.layer)[parent.layer addSublayer:view.layer];
+    NSUInteger width=(NSUInteger)size.width*(NSUInteger)scale,height=(NSUInteger)size.height*(NSUInteger)scale;
+    CALayer *target=[CALayer layer];target.frame=CGRectMake(0,0,width,height);
+    [parent.layer removeFromSuperlayer];parent.layer.anchorPoint=CGPointZero;parent.layer.position=CGPointZero;
+    parent.layer.affineTransform=CGAffineTransformMakeScale(scale,scale);[target addSublayer:parent.layer];
+    UBPixelStats stats=renderLayerTree(target,width,height);
+    [parent.layer removeFromSuperlayer];
+    if(stats.opaque<=width*height*9/10){
+        for(NSView *view in @[parent,host.overlay,cursorFor(host)]){
+            CALayer *layer=view.layer;
+            fprintf(stderr,"Subject %s: viewBounds=%s layerBounds=%s position=%s hidden=%d z=%.0f\n",
+                NSStringFromClass(view.class).UTF8String,NSStringFromRect(view.bounds).UTF8String,
+                NSStringFromRect(layer.bounds).UTF8String,NSStringFromPoint(layer.position).UTF8String,layer.hidden,(double)layer.zPosition);
+        }
+    }
+    // A passing capability control never turns a broken subject into a skip.
+    require(stats.opaque>width*height*9/10,"the opaque trainer layer really covers the composite canvas");
+    return stats.ink;
 }
 static void place(UBCursorLayerHost *host,UBCursorView *cursor,NSPoint point){
     [cursor updateAtScreenPoint:[host.panel convertPointToScreen:point] enabled:YES];
@@ -118,6 +155,7 @@ static void place(UBCursorLayerHost *host,UBCursorView *cursor,NSPoint point){
 }
 int main(void){@autoreleasepool{
     [NSApplication sharedApplication];[NSApp setActivationPolicy:NSApplicationActivationPolicyProhibited];
+    checkRendererBaseline(240,160);checkRendererBaseline(480,320);
     UBCursorLayerHost *host=[UBCursorLayerHost new];UBUpdateCursor(host,YES);UBCursorView *cursor=cursorFor(host);
     require(cursor.superview==host.panel.contentView && ![cursor hitTest:NSZeroPoint],"cursor remains a click-through sibling of the trainer");
     NSPoint point=NSMakePoint(120,100);
